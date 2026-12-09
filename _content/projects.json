@@ -433,9 +433,8 @@
     },
     {
       "id": "ee583-deepjscc",
-      "status": "in progress",
-      "title": "SNR-adaptive deep joint source-channel coding",
-      "oneliner": "Goal: one neural encoder and decoder that map images straight to channel symbols and adapt to the channel SNR. Final report due December 2026.",
+      "title": "SNR side information in deep joint source-channel coding",
+      "oneliner": "A neural network sends images over a noisy radio link and is told the channel SNR, but a real receiver only estimates it. I reimplemented DeepJSCC and ADJSCC in PyTorch and measured when the SNR input helps more than a wrong estimate hurts. The gain is small, and a wrong SNR still costs less than it does for a digital JPEG2000 link.",
       "course": "EE 583 Special Topics: Deep Learning (graduate course)",
       "term": "Fall 2026",
       "school": "Boğaziçi University",
@@ -444,8 +443,16 @@
         "wireless",
         "ml"
       ],
-      "summary": "Conventional systems compress an image and then protect it with a channel code designed for one SNR, so the image is lost below that SNR (the cliff effect). The plan is to reimplement deep joint source-channel coding (DeepJSCC) in PyTorch and to add the SNR-adaptive attention modules of ADJSCC, so that one network works over a range of SNRs. Final report due December 2026.",
+      "summary": "Deep joint source-channel coding (DeepJSCC, Bourtsoulatze, Kurka and Gündüz, 2019) maps an image straight to channel symbols with one neural network, so the image quality falls gradually as the channel gets worse. ADJSCC adds attention modules that take the channel SNR as an input. I reimplemented both in PyTorch and measured the gain of the SNR input against the loss from a wrong SNR, given as a fixed offset or estimated from a few pilot symbols. Each model is trained with three seeds on CIFAR-10, over AWGN and Rayleigh fading channels, and compared with a digital JPEG2000 link. Result: the gain of the SNR input is small, and with one or two pilots a wrong estimate can cost more than it gains at low SNR. A wrong SNR still costs the network less than it costs the digital JPEG2000 link.",
       "links": [
+        {
+          "label": "Report",
+          "url": "https://github.com/efeolgun/deepjscc-snr-side-info/blob/main/report/report.pdf"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/efeolgun/deepjscc-snr-side-info"
+        },
         {
           "label": "Proposal",
           "file": "proposal.pdf"
