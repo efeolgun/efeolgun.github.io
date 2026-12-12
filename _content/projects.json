@@ -55,7 +55,7 @@
       "featured": true,
       "status": "in progress",
       "title": "Directed GNNs for mobility robustness optimization",
-      "oneliner": "Goal: tune the directed Cell Individual Offset matrix in a closed loop with a directed GNN. Done so far: the simulator, channel and failure labels rebuilt from the 3GPP documents, and a first rule-based closed loop.",
+      "oneliner": "Goal: tune the directed Cell Individual Offset matrix in a closed loop with a directed GNN. Done so far: the simulator, channel and failure labels rebuilt from the 3GPP documents, a first rule-based closed loop, the fading model and the directed GNN.",
       "course": "EE 492 Senior Design Project",
       "term": "Fall 2026",
       "school": "Boğaziçi University",
@@ -64,7 +64,7 @@
         "wireless",
         "ml"
       ],
-      "summary": "A handover moves a phone from one cell to another, and each cell keeps a Cell Individual Offset (CIO) for each neighbor. The goal of this project is to tune that directed CIO matrix in a closed loop, with a directed graph neural network (GNN) that learns the failure risk of each cell pair. Done so far: the simulator, the channel model and the handover failure labels (too late, too early, ping-pong) rebuilt from the 3GPP documents, with unit tests, and a first rule-based closed loop. Next: fading corrections to the channel model, then the GNN. GNN training runs in the second half of the semester.",
+      "summary": "A handover moves a phone from one cell to another, and each cell keeps a Cell Individual Offset (CIO) for each neighbor. The goal of this project is to tune that directed CIO matrix in a closed loop, with a directed graph neural network (GNN) that learns the failure risk of each cell pair. Done so far: the simulator, the channel model and the handover failure labels (too late, too early, ping-pong) rebuilt from the 3GPP documents, with unit tests, and a first rule-based closed loop. Since December, the fading model is in and the directed GNN is implemented and being tested on pedestrian scenarios.",
       "links": []
     },
     {
