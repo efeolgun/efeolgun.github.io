@@ -53,9 +53,8 @@
     {
       "id": "ee492-dirgnn-mro",
       "featured": true,
-      "status": "in progress",
       "title": "Directed GNNs for mobility robustness optimization",
-      "oneliner": "Goal: tune the directed Cell Individual Offset matrix in a closed loop with a directed GNN. Done so far: the simulator, channel and failure labels rebuilt from the 3GPP documents, a first rule-based closed loop, the fading model and the directed GNN.",
+      "oneliner": "A closed loop that sets the handover offset (Cell Individual Offset) of each pair of neighboring cells with a directed GNN. I rebuilt the simulator, the channel model and the failure labels from the 3GPP documents, with unit tests. In a test with uneven interference between cells, the learned loop had about 15% fewer handover problems (failures and ping-pongs) than one tuned network-wide setting, on networks it had not seen in training.",
       "course": "EE 492 Senior Design Project",
       "term": "Fall 2026",
       "school": "Boğaziçi University",
@@ -64,8 +63,25 @@
         "wireless",
         "ml"
       ],
-      "summary": "A handover moves a phone from one cell to another, and each cell keeps a Cell Individual Offset (CIO) for each neighbor. The goal of this project is to tune that directed CIO matrix in a closed loop, with a directed graph neural network (GNN) that learns the failure risk of each cell pair. Done so far: the simulator, the channel model and the handover failure labels (too late, too early, ping-pong) rebuilt from the 3GPP documents, with unit tests, and a first rule-based closed loop. Since December, the fading model is in and the directed GNN is implemented and being tested on pedestrian scenarios.",
-      "links": []
+      "summary": "A handover moves a phone from one cell to another, and each cell keeps a Cell Individual Offset (CIO) for each neighbor. This project tunes that directed CIO matrix in a closed loop, with a directed graph neural network (GNN) that learns the failure risk of each cell pair and a safety gate that checks each update. I rebuilt the simulator, the channel model and the failure labels from the 3GPP documents, with unit tests. In a test with uneven interference between cells, the learned loop had about 15% fewer handover problems (failures and ping-pongs) than one tuned network-wide setting, on networks it had not seen in training. The study compares the loop with flat, cell-level and undirected controllers.",
+      "links": [
+        {
+          "label": "Report",
+          "url": "https://github.com/efeolgun/ee492-dirgnn-mro/blob/main/docs/final/EE492_final_report.pdf"
+        },
+        {
+          "label": "Paper",
+          "url": "https://github.com/efeolgun/ee492-dirgnn-mro/blob/main/docs/final/comparative_paper/DirGNN_comparative_paper.pdf"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/efeolgun/ee492-dirgnn-mro"
+        },
+        {
+          "label": "Demo",
+          "url": "https://efeolgun.github.io/ee492-dirgnn-mro/"
+        }
+      ]
     },
     {
       "id": "cs-s8-dirgnn-cio",
